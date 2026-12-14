@@ -317,7 +317,7 @@ footer {
 def load_data():
 
     original = pd.read_csv(
-        "dataset/2008_BSA_Inpatient_Claims_PUF.csv"
+        "2008_BSA_Inpatient_Claims_PUF.csv"
     )
 
     isolation = pd.read_csv(
@@ -1187,7 +1187,7 @@ elif page == "Claim Investigation":
                     "outputs/model_artifacts/preprocessor.pkl"
                 )
 
-                background = pd.read_csv(
+               background =  pd.read_csv(
                     "outputs/model_artifacts/shap_background.csv"
                 )
 
