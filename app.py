@@ -320,9 +320,11 @@ def load_data():
         "2008_BSA_Inpatient_Claims_PUF.csv"
     )
 
-    isolation = pd.read_csv(
-        "isolation_forest_results.csv"
-    )
+import zipfile
+
+with zipfile.ZipFile("isolation_forest_results.zip", "r") as z:
+    with z.open("isolation_forest_results.csv") as f:
+        isolation = pd.read_csv(f)
 
     peer = pd.read_csv(
         "peer_group_results.csv"
