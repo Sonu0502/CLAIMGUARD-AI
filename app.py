@@ -1178,16 +1178,17 @@ elif page == "Claim Investigation":
 
         if claim["anomaly_flag"] == 1:
 
+          
             try:
                 model = joblib.load(
                     "isolation_model.pkl"
                 )
 
                 preprocessor = joblib.load(
-                    "/preprocessor.pkl"
+                    "preprocessor.pkl"
                 )
 
-               background =  pd.read_csv(
+                background = pd.read_csv(
                     "shap_background.csv"
                 )
 
