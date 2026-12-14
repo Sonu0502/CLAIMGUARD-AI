@@ -312,27 +312,26 @@ footer {
 # =====================================================
 # LOAD DATA
 # =====================================================
-
-@st.cache_data
-def load_data():
+ @st.cache_data
+ def load_data():
 
     original = pd.read_csv(
         "2008_BSA_Inpatient_Claims_PUF.csv"
     )
 
-import zipfile
+    import zipfile
 
-with zipfile.ZipFile("isolation_forest_results.zip", "r") as z:
-    with z.open("isolation_forest_results.csv") as f:
-        isolation = pd.read_csv(f)
+    with zipfile.ZipFile("isolation_forest_results.zip", "r") as z:
+        with z.open("isolation_forest_results.csv") as f:
+            isolation = pd.read_csv(f)
 
-    peer = pd.read_csv(
-        "peer_group_results.csv"
-    )
+    peer = pd.read_csv("peer_group_results.csv")
 
-    rf_metrics = pd.read_csv(
-        "random_forest_metrics.csv"
-    )
+    rf_metrics = pd.read_csv("random_forest_metrics.csv")
+
+    # Keep the rest of your existing code here.
+
+    return original, isolation, peer, rf_metrics
 
     # Match claim IDs by original row order.
     # The preprocessing and peer-group scripts preserve row order.
