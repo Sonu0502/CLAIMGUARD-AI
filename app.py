@@ -311,9 +311,9 @@ footer {
 
 # =====================================================
 # LOAD DATA
-# =====================================================
+
 @st.cache_data
- def load_data():
+def load_data():
 
     original = pd.read_csv(
         "2008_BSA_Inpatient_Claims_PUF.csv"
@@ -328,10 +328,6 @@ footer {
     peer = pd.read_csv("peer_group_results.csv")
 
     rf_metrics = pd.read_csv("random_forest_metrics.csv")
-
-    # Keep the rest of your existing code here.
-
-    return original, isolation, peer, rf_metrics
 
     # Match claim IDs by original row order.
     # The preprocessing and peer-group scripts preserve row order.
@@ -359,15 +355,12 @@ footer {
         )
 
     return original, isolation, peer, rf_metrics
-
-
 try:
     original, isolation, peer, rf_metrics = load_data()
 
 except Exception as e:
     st.error(f"Data loading error: {e}")
     st.stop()
-
 
 # =====================================================
 # GLOBAL METRICS
