@@ -325,11 +325,11 @@ def load_data():
         with z.open("isolation_forest_results.csv") as f:
             isolation = pd.read_csv(f)
 
-   import zipfile
+    import zipfile
 
-with zipfile.ZipFile("peer_group_results.zip", "r") as z:
-    with z.open("peer_group_results.csv") as f:
-        peer = pd.read_csv(f)
+    with zipfile.ZipFile("peer_group_results.zip", "r") as z:
+        with z.open("peer_group_results.csv") as f:
+            peer = pd.read_csv(f)
 
     rf_metrics = pd.read_csv("random_forest_metrics.csv")
 
