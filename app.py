@@ -321,15 +321,15 @@ def load_data():
     )
 
     isolation = pd.read_csv(
-        "outputs/isolation_forest_results.csv"
+        "isolation_forest_results.csv"
     )
 
     peer = pd.read_csv(
-        "outputs/peer_group_results.csv"
+        "peer_group_results.csv"
     )
 
     rf_metrics = pd.read_csv(
-        "outputs/random_forest_metrics.csv"
+        "random_forest_metrics.csv"
     )
 
     # Match claim IDs by original row order.
@@ -1493,7 +1493,7 @@ elif page == "Model Performance":
 
     # Load actual test predictions
     rf_results = pd.read_csv(
-        "outputs/random_forest_results.csv"
+        "random_forest_results.csv"
     )
 
     # Actual labels and model predictions
