@@ -1180,15 +1180,15 @@ elif page == "Claim Investigation":
 
             try:
                 model = joblib.load(
-                    "outputs/model_artifacts/isolation_model.pkl"
+                    "isolation_model.pkl"
                 )
 
                 preprocessor = joblib.load(
-                    "outputs/model_artifacts/preprocessor.pkl"
+                    "/preprocessor.pkl"
                 )
 
                background =  pd.read_csv(
-                    "outputs/model_artifacts/shap_background.csv"
+                    "shap_background.csv"
                 )
 
                 feature_columns = [
