@@ -312,7 +312,7 @@ footer {
 # =====================================================
 # LOAD DATA
 # =====================================================
- @st.cache_data
+@st.cache_data
  def load_data():
 
     original = pd.read_csv(
