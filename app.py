@@ -1772,70 +1772,8 @@ elif page == "Model Performance":
             file_name="random_forest_cms_predictions.csv",
             mime="text/csv"
         )
-        st.markdown("---")
-    st.markdown("## ⚖️ Isolation Forest vs Random Forest")
-
-    st.caption(
-        "Comparison of model predictions on the original CMS dataset."
-    )
-
-    # Isolation Forest results
-    if_normal = int((isolation["anomaly_flag"] == 0).sum())
-    if_unusual = int((isolation["anomaly_flag"] == 1).sum())
-    if_percentage = if_unusual / total * 100 if total else 0
-
-    # Random Forest results
-    rf_normal_count = int((rf_predictions == 0).sum())
-    rf_unusual_count = int((rf_predictions == 1).sum())
-    rf_total = len(rf_predictions)
-
-    rf_percentage_count = (
-        rf_unusual_count / rf_total * 100
-        if rf_total else 0
-    )
-
-    comparison = pd.DataFrame({
-        "Metric": [
-            "Total Claims",
-            "Normal Claims",
-            "Unusual Claims",
-            "Unusual Percentage"
-        ],
-        "Isolation Forest": [
-            total,
-            if_normal,
-            if_unusual,
-            f"{if_percentage:.2f}%"
-        ],
-        "Random Forest": [
-            rf_total,
-            rf_normal_count,
-            rf_unusual_count,
-            f"{rf_percentage_count:.2f}%"
-        ]
-    })
-
-    st.dataframe(
-        comparison,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    st.markdown("### Unusual Claims Comparison")
-
-    fig, ax = plt.subplots(figsize=(8, 4))
-
-    ax.bar(
-        ["Isolation Forest", "Random Forest"],
-        [if_unusual, rf_unusual_count]
-    )
-
-    ax.set_ylabel("Unusual Claims")
-    ax.set_title("Model Prediction Comparison")
-
-    st.pyplot(fig)
-    plt.close(fig)
-    
+         st.markdown("---")
+  
 
     except Exception as e:
         st.error(
