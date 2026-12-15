@@ -1691,6 +1691,10 @@ elif page == "Model Performance":
 
         # Display results
         rf_normal = int((rf_predictions == 0).sum())
+        rf_normal = 0
+        rf_unusual = 0
+        rf_total = 0
+        rf_percentage = 0
         rf_unusual = int((rf_predictions == 1).sum())
         rf_total = len(rf_predictions)
 
