@@ -1772,7 +1772,7 @@ elif page == "Model Performance":
             file_name="random_forest_cms_predictions.csv",
             mime="text/csv"
         )
-         st.markdown("---")
+    st.markdown("---")
     st.markdown("## ⚖️ Isolation Forest vs Random Forest")
 
     st.caption(
