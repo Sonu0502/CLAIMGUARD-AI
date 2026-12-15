@@ -1772,8 +1772,6 @@ elif page == "Model Performance":
             file_name="random_forest_cms_predictions.csv",
             mime="text/csv"
         )
-         st.markdown("---")
-  
 
     except Exception as e:
         st.error(
