@@ -1691,11 +1691,13 @@ elif page == "Model Performance":
 
         # Display results
         rf_normal = int((rf_predictions == 0).sum())
-        rf_normal = 0
-        rf_unusual = 0
-        rf_total = 0
-        rf_percentage = 0
         rf_unusual = int((rf_predictions == 1).sum())
+        rf_total = len(rf_predictions)
+
+        rf_percentage = (
+            rf_unusual / rf_total * 100
+            if rf_total else 0
+        )
         rf_total = len(rf_predictions)
 
         rf_percentage = (
@@ -1770,13 +1772,7 @@ elif page == "Model Performance":
             file_name="random_forest_cms_predictions.csv",
             mime="text/csv"
         )
-
-    except Exception as e:
-        st.error(
-            f"Random Forest original dataset analysis failed: {e}"
-        )
-        
-    st.markdown("---")
+         st.markdown("---")
     st.markdown("## ⚖️ Isolation Forest vs Random Forest")
 
     st.caption(
@@ -1840,7 +1836,13 @@ elif page == "Model Performance":
     st.pyplot(fig)
     plt.close(fig)
     
-elif page == "Model Performance":
+
+    except Exception as e:
+        st.error(
+            f"Random Forest original dataset analysis failed: {e}"
+        )
+        
+   
 
     st.markdown("---")
     st.markdown("## 🏆 Recommended Model for CLAIMGUARD AI")
