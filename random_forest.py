@@ -1,7 +1,7 @@
-
 import pandas as pd
 import numpy as np
 import os
+import joblib
 
 from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
@@ -226,3 +226,17 @@ metrics.to_csv(
 )
 
 print("\nRandom Forest results saved successfully!")
+# Save trained Random Forest model and preprocessor
+os.makedirs("outputs/model_artifacts", exist_ok=True)
+
+joblib.dump(
+    model,
+    "outputs/model_artifacts/random_forest_model.pkl"
+)
+
+joblib.dump(
+    preprocessor,
+    "outputs/model_artifacts/random_forest_preprocessor.pkl"
+)
+
+print("Random Forest model saved successfully!")
