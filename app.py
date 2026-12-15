@@ -1830,6 +1830,51 @@ elif page == "Model Performance":
 
     st.pyplot(fig)
     plt.close(fig)
+    
+elif page == "Model Performance":
+
+    st.markdown("---")
+    st.markdown("## 🏆 Recommended Model for CLAIMGUARD AI")
+
+    st.success(
+        "Isolation Forest is selected as the primary anomaly detection model."
+    )
+
+    st.markdown("""
+    ### Why Isolation Forest?
+
+    - The CMS dataset contains 588,415 inpatient claims.
+    - It does not contain confirmed fraud labels.
+    - Isolation Forest does not require labelled training data.
+    - It identifies unusual claim patterns using unsupervised learning.
+
+    ### Role of Random Forest
+
+    Random Forest is used as a supporting classification model.
+    It learns from artificially generated anomaly labels.
+
+    ### Final Project Architecture
+
+    | Model | Role |
+    |---|---|
+    | Isolation Forest | Primary anomaly detector |
+    | Random Forest | Supporting classifier |
+    | Peer Group Analysis | Identifies rare claim patterns |
+
+    ### Conclusion
+
+    Isolation Forest is the more suitable primary model for
+    the current CMS dataset because confirmed fraud labels
+    are unavailable.
+
+    Random Forest provides an additional classification approach
+    using synthetic anomaly data.
+
+    **Note:** Random Forest accuracy of 84.81% reflects
+    performance on synthetic test labels, not confirmed
+    real-world fraud detection.
+    """)
+
 
 
 
