@@ -1789,9 +1789,14 @@ elif page == "Model Performance":
     if_percentage = if_unusual / total * 100 if total else 0
 
     # Random Forest results
-    rf_normal_count = rf_normal
-    rf_unusual_count = rf_unusual
-    rf_percentage_count = rf_percentage
+    rf_normal_count = int((rf_predictions == 0).sum())
+    rf_unusual_count = int((rf_predictions == 1).sum())
+    rf_total = len(rf_predictions)
+
+    rf_percentage_count = (
+        rf_unusual_count / rf_total * 100
+        if rf_total else 0
+    )
 
     comparison = pd.DataFrame({
         "Metric": [
