@@ -1640,6 +1640,197 @@ elif page == "Model Performance":
         "are calculated directly from the saved test labels and "
         "Random Forest predictions."
     )
+    
+    st.markdown("---")
+    st.markdown("## 🔍 Random Forest — Original CMS Dataset")
+
+    st.caption(
+        "Applying the trained Random Forest model to the original CMS claims."
+    )
+
+    st.warning(
+        "These are model-generated predictions, not confirmed fraud labels."
+    )
+
+    try:
+        rf_model = joblib.load(
+            "outputs/model_artifacts/random_forest_model.pkl"
+        )
+
+        rf_preprocessor = joblib.load(
+            "outputs/model_artifacts/random_forest_preprocessor.pkl"
+        )
+
+        # Prepare original CMS features exactly as during training
+        categorical_features = [
+            "BENE_SEX_IDENT_CD",
+            "BENE_AGE_CAT_CD",
+            "IP_CLM_BASE_DRG_CD",
+            "IP_CLM_ICD9_PRCDR_CD",
+            "IP_CLM_DAYS_CD",
+            "IP_DRG_QUINT_PMT_CD"
+        ]
+
+        X_original = original[categorical_features].copy()
+
+        for col in categorical_features:
+            X_original[col] = X_original[col].astype(str)
+
+        X_original["LOG_PAYMENT"] = np.log1p(
+            original["IP_DRG_QUINT_PMT_AVG"]
+        )
+
+        # Transform and predict
+        X_original_encoded = rf_preprocessor.transform(
+            X_original
+        )
+
+        rf_predictions = rf_model.predict(
+            X_original_encoded
+        )
+
+        # Display results
+        rf_normal = int((rf_predictions == 0).sum())
+        rf_unusual = int((rf_predictions == 1).sum())
+        rf_total = len(rf_predictions)
+
+        rf_percentage = (
+            rf_unusual / rf_total * 100 if rf_total else 0
+        )
+
+        c1, c2, c3 = st.columns(3)
+
+        with c1:
+            metric_card(
+                "TOTAL CLAIMS",
+                f"{rf_total:,}",
+                "Original CMS dataset"
+            )
+
+        with c2:
+            metric_card(
+                "NORMAL CLAIMS",
+                f"{rf_normal:,}",
+                "Predicted normal"
+            )
+
+        with c3:
+            metric_card(
+                "UNUSUAL CLAIMS",
+                f"{rf_unusual:,}",
+                f"{rf_percentage:.2f}% of claims"
+            )
+
+        rf_original_results = original.copy()
+
+        rf_original_results["RF_Predicted_Label"] = rf_predictions
+
+        rf_original_results["RF_Prediction"] = np.where(
+            rf_predictions == 1,
+            "Unusual",
+            "Normal"
+        )
+
+        st.markdown("### Prediction Distribution")
+
+        fig, ax = plt.subplots(figsize=(7, 4))
+
+        ax.bar(
+            ["Normal", "Unusual"],
+            [rf_normal, rf_unusual]
+        )
+
+        ax.set_ylabel("Number of Claims")
+        ax.set_title("Random Forest — Original CMS Claims")
+
+        st.pyplot(fig)
+        plt.close(fig)
+
+        st.markdown("### Original CMS Claim Predictions")
+
+        st.dataframe(
+            rf_original_results[
+                rf_original_results["RF_Predicted_Label"] == 1
+            ].head(100),
+            use_container_width=True,
+            hide_index=True
+        )
+
+        csv_data = rf_original_results.to_csv(
+            index=False
+        ).encode("utf-8")
+
+        st.download_button(
+            "Download Random Forest Predictions",
+            data=csv_data,
+            file_name="random_forest_cms_predictions.csv",
+            mime="text/csv"
+        )
+
+    except Exception as e:
+        st.error(
+            f"Random Forest original dataset analysis failed: {e}"
+        )
+        
+    st.markdown("---")
+    st.markdown("## ⚖️ Isolation Forest vs Random Forest")
+
+    st.caption(
+        "Comparison of model predictions on the original CMS dataset."
+    )
+
+    # Isolation Forest results
+    if_normal = int((isolation["anomaly_flag"] == 0).sum())
+    if_unusual = int((isolation["anomaly_flag"] == 1).sum())
+    if_percentage = if_unusual / total * 100 if total else 0
+
+    # Random Forest results
+    rf_normal_count = rf_normal
+    rf_unusual_count = rf_unusual
+    rf_percentage_count = rf_percentage
+
+    comparison = pd.DataFrame({
+        "Metric": [
+            "Total Claims",
+            "Normal Claims",
+            "Unusual Claims",
+            "Unusual Percentage"
+        ],
+        "Isolation Forest": [
+            total,
+            if_normal,
+            if_unusual,
+            f"{if_percentage:.2f}%"
+        ],
+        "Random Forest": [
+            rf_total,
+            rf_normal_count,
+            rf_unusual_count,
+            f"{rf_percentage_count:.2f}%"
+        ]
+    })
+
+    st.dataframe(
+        comparison,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.markdown("### Unusual Claims Comparison")
+
+    fig, ax = plt.subplots(figsize=(8, 4))
+
+    ax.bar(
+        ["Isolation Forest", "Random Forest"],
+        [if_unusual, rf_unusual_count]
+    )
+
+    ax.set_ylabel("Unusual Claims")
+    ax.set_title("Model Prediction Comparison")
+
+    st.pyplot(fig)
+    plt.close(fig)
+
 
 
 # =====================================================
